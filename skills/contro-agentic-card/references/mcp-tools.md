@@ -6,9 +6,9 @@ Use this reference when an agent is connected to Contro MCP and needs to discove
 
 The implemented MCP server name is `contro-agentic-card`. In user-facing host configs it is usually registered as `contro`.
 
-The implemented route path is `/v1/mcp` on the Contro API host. Use the full MCP URL shown by Contro during setup; do not hardcode an environment-specific host.
+The implemented route path is `/v1/mcp` on the Contro API host. Use the MCP URL returned by Pairing redemption; do not hardcode an environment-specific host.
 
-The server uses a bearer token issued during Agentic card setup. Treat that token as sensitive.
+The server uses an Agent bearer token issued during Pairing redemption. Treat that token as sensitive and keep it in the host config or credential store.
 
 ## Tool Index
 

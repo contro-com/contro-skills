@@ -14,7 +14,7 @@ Contro skills for AI coding assistants. Provides guided Contro Agentic Card setu
 - Contro Mobile or passkey-backed Contro web for trusted setup and approval.
 - A supported AI assistant such as Codex desktop, Codex CLI, Claude Desktop, Claude Code, Cursor, OpenClaw, OpenCode, Hermes Agent, or another MCP-compatible client.
 
-Security warning: never expose Contro setup tokens, agent tokens, reveal URLs, card details, OTPs, provider credentials, or checkout cookies in chat messages, logs, screenshots, or git commits.
+Security warning: never expose Contro Agent bearer tokens, reveal URLs, card details, OTPs, provider credentials, or checkout cookies in chat messages, logs, screenshots, or git commits. Pairing instructions are chat-safe because they contain only a short-lived Pairing code.
 
 ## Installation
 
@@ -99,7 +99,7 @@ Setup from scratch:
 
 Connect an agent:
 
-`contro-agentic-card` -> create Agent -> assign Budget -> show setup token -> add Contro MCP to agent host -> verify `list_budgets`
+`contro-agentic-card` -> create Agent -> assign Budget -> copy Pairing instruction -> redeem Pairing code -> add returned Contro MCP config to agent host -> verify `list_budgets`
 
 Payment request:
 
@@ -111,17 +111,17 @@ Troubleshooting:
 
 ## MCP Server
 
-Contro Agentic Card uses a Contro MCP server configured from a trusted Contro surface. The MCP URL and setup token are shown by Contro during setup.
+Contro Agentic Card uses a Contro MCP server configured through Pairing. Contro Mobile or web shows a one-line Pairing instruction such as `Connect Contro with pairing code: AB2C-45AD` in production, or `Connect Contro using this {pairingUrl}/{pairingCode}` outside production.
 
-Do not paste real setup tokens into public examples. Use placeholders in docs:
+The agent redeems the Pairing code and receives host-oriented MCP configuration. Do not paste real Agent bearer tokens into public examples. Use placeholders in docs:
 
 ```json
 {
   "mcpServers": {
     "contro": {
-      "url": "{MCP_URL_SHOWN_BY_CONTRO}",
+      "url": "{MCP_URL_RETURNED_BY_PAIRING_REDEMPTION}",
       "headers": {
-        "Authorization": "Bearer {SETUP_TOKEN_SHOWN_ONCE_BY_CONTRO}"
+        "Authorization": "Bearer {AGENT_BEARER_TOKEN_RETURNED_TO_HOST_CONFIG}"
       }
     }
   }

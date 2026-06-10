@@ -1,6 +1,6 @@
 # Setup Flow
 
-Use this reference when the user asks to set up Contro Agentic Card from scratch, connect a new agent host, recover a lost setup token, or understand the user-facing setup sequence.
+Use this reference when the user asks to set up Contro Agentic Card from scratch, connect a new agent host, redeem a Pairing instruction, recover from an expired Pairing code, or understand the user-facing setup sequence.
 
 ## Setup Model
 
@@ -9,8 +9,8 @@ Agentic card setup is complete only when the wallet user has:
 1. Created an Agent.
 2. Created or selected a Budget.
 3. Assigned that Budget to the Agent during setup.
-4. Revealed the copy-once setup token.
-5. Installed the MCP URL and token into the user's chosen agent host.
+4. Copied the one-line Pairing instruction.
+5. The intended agent redeemed the Pairing code and installed the returned MCP configuration into the user's chosen agent host.
 
 Seeing example Agents or Budgets is not setup completion. A user with any existing Agent should be treated as having a Connected Agent and should use the connected-agent surface, then explicitly start setup again only when adding another Agent.
 
@@ -24,7 +24,12 @@ Ask for non-sensitive context only:
 
 Do not ask for:
 
-- Contro password, passkey secret, 2FA code, setup token, agent token, PAN, CVV, expiry, OTP, reveal URL, provider credential, or checkout cookie.
+- Contro password, passkey secret, 2FA code, setup token, Agent bearer token, PAN, CVV, expiry, OTP, reveal URL, provider credential, or checkout cookie.
+
+Safe to receive in chat:
+
+- A Pairing instruction such as `Connect Contro with pairing code: AB2C-45AD`.
+- A non-production Pairing instruction such as `Connect Contro using this http://localhost:3001/v1/agentic-card/pairing/AB2C-45AD`.
 
 ## Readiness Checklist
 
@@ -54,21 +59,32 @@ Give these steps to the user as a guided checklist:
 6. Create or select one Budget.
 7. Review Budget amount, currency, window, per-payment cap, expiry, MCC allowlist if present, silent release state, and 3DS OTP relay state.
 8. Choose "Use this Budget" to assign the setup Budget to the Agent.
-9. Choose "Show setup token".
-10. Copy the MCP URL and setup token directly into the agent host.
+9. Copy the Pairing instruction.
+10. Paste the Pairing instruction into the intended agent chat or trusted host installer.
 11. Confirm the host can discover the Contro MCP tools.
 
 Important setup boundaries:
 
-- Setup token reveal requires exactly one setup Budget assignment plus explicit "Show setup token".
-- The setup token is shown once. There is no same-Agent token retrieval, regeneration, or re-show path.
+- Pairing code issuance requires exactly one setup Budget assignment plus an explicit connect action.
+- Mobile/Web copy a Pairing instruction, not the MCP URL, MCP config, or Agent bearer token.
+- The Pairing code is short-lived and one-time. Before redemption, the user can generate a new Pairing code for the same Pairing pending Agent. After redemption, there is no same-Agent bearer token retrieval or re-show path.
 - A setup-pending Agent can be resumed until the setup window expires.
-- If setup expires before token issuance, start a fresh setup.
+- If setup expires before Pairing redemption, start a fresh setup.
 - Additional Budget assignments for active Agents are outside the first setup slice unless Contro exposes that UI.
+
+## Pairing Instruction Handling
+
+When the user says something like `Connect Contro with pairing code: AB2C-45AD`:
+
+1. Treat it as setup intent, not a payment request.
+2. Redeem the Pairing code through the Contro Pairing endpoint. If the instruction includes a URL, use that URL because it identifies a non-production API host. If it only includes a code, use Contro production defaults.
+3. Use the returned MCP configuration to configure the host under the user-level server name `contro`.
+4. Do not print, summarize, or ask the user to paste the Agent bearer token. It appears only inside the returned host configuration flow.
+5. Verify tool discovery, then call `list_budgets`.
 
 ## Generic MCP Host Configuration
 
-Use the exact MCP URL and token shown by Contro. Do not invent a production host.
+Use the MCP configuration returned by Pairing redemption. Do not invent a non-production host.
 
 Generic Streamable HTTP shape:
 
@@ -76,9 +92,9 @@ Generic Streamable HTTP shape:
 {
   "mcpServers": {
     "contro": {
-      "url": "{MCP_URL_SHOWN_BY_CONTRO}",
+      "url": "{MCP_URL_RETURNED_BY_PAIRING_REDEMPTION}",
       "headers": {
-        "Authorization": "Bearer {SETUP_TOKEN_SHOWN_ONCE_BY_CONTRO}"
+        "Authorization": "Bearer {AGENT_BEARER_TOKEN_RETURNED_TO_HOST_CONFIG}"
       }
     }
   }
@@ -94,17 +110,15 @@ After setup, verify only non-sensitive behavior:
 1. The MCP server appears as `contro` or `contro-agentic-card`.
 2. Tool discovery includes `list_budgets`, `request_payment`, `get_payment`, and `cancel_payment`.
 3. `list_budgets` returns the Budget the user assigned.
-4. No card data, setup token, or reveal URL is printed during verification.
+4. No card data, Agent bearer token, or reveal URL is printed during verification.
 
-## Lost Token Recovery
+## Pairing Recovery
 
-If the user lost the setup token:
+If the user lost the Pairing instruction before redemption:
 
-1. State that the old token cannot be retrieved or shown again.
-2. Send the user to Contro's trusted surface.
-3. Have them choose the lost-token or start-over recovery path.
-4. Contro should require fresh setup step-up.
-5. Contro revokes the active Agent with reason `lost_setup_token`.
-6. The user starts a fresh Agent setup. Existing Agent name and Budget may be suggested, but the Budget must be reviewed and assigned again.
+1. Send the user to Contro's trusted surface.
+2. Have them choose "Generate new pairing code" for the same Pairing pending Agent.
+3. Contro should require fresh setup step-up when the setup window is no longer live.
+4. The user copies the new Pairing instruction.
 
-Do not imply that Contro, the agent host, or support can recover the plaintext token.
+If the host loses configuration after Pairing redemption, tell the user to revoke or reconnect the Agent in Contro. Do not imply that Contro, the agent host, or support can recover the plaintext Agent bearer token.

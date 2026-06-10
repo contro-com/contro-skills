@@ -6,7 +6,7 @@ Use this reference for sensitive data handling, refusal decisions, host retentio
 
 Never request, display, log, store, paste, summarize, screenshot, or commit:
 
-- Setup tokens or agent bearer tokens.
+- Setup tokens or Agent bearer tokens.
 - Reveal URLs or reveal token payloads.
 - PAN, CVV, expiry, billing address, or primary card details.
 - OTPs or 3DS codes, unless Contro explicitly relays an OTP for a live Mandate and the agent uses it immediately for that checkout.
@@ -22,6 +22,7 @@ Safe to discuss:
 - Amount cap and currency.
 - Safe reason codes.
 - Non-sensitive audit or support references.
+- Pairing instructions and short-lived Pairing codes.
 
 ## Refusal Rules
 
@@ -29,7 +30,7 @@ Refuse or stop when the user asks the agent to:
 
 - Bypass Contro approval, Budget limits, MCC limits, card-network controls, provider declines, or 3DS.
 - Split a purchase to avoid Budget or per-payment caps.
-- Store card details, setup tokens, reveal URLs, OTPs, checkout cookies, or provider credentials.
+- Store card details, setup tokens, Agent bearer tokens, reveal URLs, OTPs, checkout cookies, or provider credentials.
 - Reuse an old reveal URL, consumed reveal, expired approval, revoked Agent, revoked Budget, or terminal Mandate.
 - Approve a Mandate from an untrusted surface controlled by the agent or merchant.
 
@@ -93,7 +94,7 @@ Guide users toward user-level or app-level MCP config, not repository files.
 
 If a host only supports project-local config:
 
-1. Warn that setup tokens must not be committed or shared.
+1. Warn that Agent bearer tokens must not be committed or shared.
 2. Recommend a user-level config, secret manager, or OS credential store if available.
 3. If the user insists on project config, do not ask them to paste the token into chat. Give placeholder config only and tell them to fill it locally.
 

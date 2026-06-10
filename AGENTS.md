@@ -10,14 +10,14 @@ This repository is the source package for installable Contro agent skills.
 
 ## Safety
 
-- Never add real Contro setup tokens, agent tokens, reveal URLs, PAN, CVV, expiry, OTPs, provider credentials, checkout cookies, auth headers, or user PII.
-- Examples must use placeholders such as `{MCP_URL_SHOWN_BY_CONTRO}` and `{SETUP_TOKEN_SHOWN_ONCE_BY_CONTRO}`.
+- Never add real Contro Agent bearer tokens, reveal URLs, PAN, CVV, expiry, OTPs, provider credentials, checkout cookies, auth headers, or user PII.
+- Pairing instructions and short-lived Pairing codes are safe to mention in examples, but examples must never include real Agent bearer tokens. Use placeholders such as `{MCP_URL_RETURNED_BY_PAIRING_REDEMPTION}` and `{AGENT_BEARER_TOKEN_RETURNED_TO_HOST_CONFIG}` for host config examples.
 - Do not hardcode production Contro URLs until the publishing surface is approved.
 
 ## Style
 
 - Keep `SKILL.md` concise and move detailed guidance into `references/`.
-- Prefer exact Contro terms: Agent, Budget, Mandate, Approval Request, Connected Agent, Agentic card readiness.
+- Prefer exact Contro terms: Agent, Budget, Mandate, Approval Request, Connected Agent, Pairing code, Pairing instruction, Agent bearer token, Agentic card readiness.
 - Preserve the distinction that a Budget is a policy limit, not stored value.
 - Preserve the distinction that a released Mandate is not a completed merchant payment.
 
