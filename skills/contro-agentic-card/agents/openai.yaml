@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contro Agentic Card"
+  short_description: "Guide setup and safe MCP payments"
+  default_prompt: "Use $contro-agentic-card to help me set up Contro Agentic Card from scratch."

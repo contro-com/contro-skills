@@ -1,0 +1,23 @@
+{
+  "name": "contro-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contro skills for Agentic Card setup and safe MCP payment workflows.",
+  "homepage": "https://github.com/contro-com/contro-skills",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/contro-com/contro-skills.git"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "skills",
+    "contro",
+    "agentic-card",
+    "mcp",
+    "payments",
+    "wallet"
+  ],
+  "scripts": {
+    "validate": "node -e \"const fs=require('fs'); for (const f of ['.codex-plugin/plugin.json','.claude-plugin/plugin.json','.claude-plugin/marketplace.json','.cursor-plugin/plugin.json','.cursor-plugin/marketplace.json','.mcp.json.example','package.json']) JSON.parse(fs.readFileSync(f,'utf8')); console.log('JSON manifests valid');\""
+  }
+}

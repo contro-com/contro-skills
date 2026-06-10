@@ -1,0 +1,40 @@
+{
+  "name": "contro-skills",
+  "version": "0.1.0",
+  "description": "Contro skills for guiding agentic card setup and safe MCP payment workflows.",
+  "author": {
+    "name": "Contro",
+    "url": "https://github.com/contro-com/contro-skills"
+  },
+  "homepage": "https://github.com/contro-com/contro-skills",
+  "repository": "https://github.com/contro-com/contro-skills",
+  "license": "UNLICENSED",
+  "keywords": [
+    "skills",
+    "contro",
+    "agentic-card",
+    "mcp",
+    "payments",
+    "wallet",
+    "mandates",
+    "budgets"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Contro Skills",
+    "shortDescription": "Agentic Card setup and payment safety",
+    "longDescription": "Contro skills help AI agents guide wallet users through Agentic Card setup, MCP host configuration, Budget policy context, Mandate lifecycle handling, and safe payment execution without exposing card data or payment secrets.",
+    "developerName": "Contro",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use Contro Agentic Card to guide setup.",
+      "Help me connect Contro MCP safely.",
+      "Troubleshoot my Contro Mandate."
+    ],
+    "brandColor": "#146C5C"
+  }
+}

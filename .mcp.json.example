@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "contro": {
+      "url": "{MCP_URL_SHOWN_BY_CONTRO}",
+      "headers": {
+        "Authorization": "Bearer {SETUP_TOKEN_SHOWN_ONCE_BY_CONTRO}"
+      }
+    }
+  }
+}

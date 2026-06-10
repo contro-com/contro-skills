@@ -1,0 +1,17 @@
+{
+  "name": "contro-skills",
+  "version": "0.1.0",
+  "skills": [
+    "./skills/"
+  ],
+  "keywords": [
+    "skills",
+    "contro",
+    "agentic-card",
+    "mcp",
+    "payments",
+    "wallet",
+    "mandates",
+    "budgets"
+  ]
+}

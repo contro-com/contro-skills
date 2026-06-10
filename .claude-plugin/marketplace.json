@@ -1,0 +1,41 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "contro-skills",
+  "description": "Contro skills for Agentic Card setup, MCP configuration, and safe payment workflows.",
+  "owner": {
+    "name": "Contro"
+  },
+  "metadata": {
+    "description": "Agentic Card setup and safe MCP payment guidance for AI coding assistants."
+  },
+  "plugins": [
+    {
+      "name": "contro-skills",
+      "source": "./",
+      "description": "Contro Agentic Card skill for setup from scratch, MCP host configuration, Budget policy context, Mandate state handling, and no-card-data payment safety.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Contro"
+      },
+      "homepage": "https://github.com/contro-com/contro-skills",
+      "license": "UNLICENSED",
+      "keywords": [
+        "skills",
+        "contro",
+        "agentic-card",
+        "mcp",
+        "payments",
+        "wallet"
+      ],
+      "category": "payments",
+      "tags": [
+        "skills",
+        "mcp",
+        "payments",
+        "wallet",
+        "agentic-card"
+      ],
+      "strict": false
+    }
+  ]
+}
